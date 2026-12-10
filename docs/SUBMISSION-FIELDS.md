@@ -1,18 +1,18 @@
 # mySDR — submission field values (Claude Connectors Directory + Cursor Marketplace)
 
-Status: **prepared only. Do not submit.** Louis submits in the name of LVDP CommV, from his own paid Claude account and his own Cursor account. Nothing in this file is a submission.
+Status: **submitted to the Cursor Marketplace on 20 Nov 2026.** Louis submitted in the name of LVDP CommV. Do not submit or re-submit from this file. The Claude Connectors Directory is not submitted from this file.
 
-Prepared: 19 November 2026, Europe/Brussels. Based on the plugin package at commit `5f07b24` plus this document, the live MCP server at `https://mysdr.app/api/mcp` (OAuth DCR + PKCE S256 + RFC 8707 + CIMD, live since PR #1512 / main `393f8848`), and the public site pages verified the same day.
+Prepared: 19 November 2026, Europe/Brussels. Based on the plugin package at commit `5f07b24` plus this document, the live MCP server at `https://mysdr.app/api/mcp` (OAuth DCR + PKCE S256 + RFC 8707 + CIMD, live since PR #1512 / main `393f8848`), and the public site pages verified the same day. The public repo on `main` is populated. Cursor Marketplace submission: 20 Nov 2026.
 
 ---
 
 ## Nederlands (kort)
 
-Dit bestand vult elk indienveld voor (a) de Claude Connectors Directory en (b) de Cursor Marketplace. **Niets indienen** — Louis dient zelf in, namens LVDP CommV.
+Dit bestand vult elk indienveld voor (a) de Claude Connectors Directory en (b) de Cursor Marketplace. **Niet opnieuw indienen vanuit dit bestand.** De Cursor Marketplace-aanvraag is ingediend op 20 november 2026, namens LVDP CommV. De Claude-directory is vanuit dit bestand niet ingediend.
 
-De publieke repo [louisvandeputte-sketch/mysdr-plugin](https://github.com/louisvandeputte-sketch/mysdr-plugin) bestaat (aangemaakt 19 nov 2026, 16:03 Europe/Brussels) maar was op dat moment nog leeg (geen commit, geen README, geen LICENSE). De pakketcode staat lokaal in `/workspace/mysdr-plugin`. De reviewer-testorg is **nog niet aangemaakt**; in dit document staan alleen placeholders, nooit echte inloggegevens.
+De publieke repo [louisvandeputte-sketch/mysdr-plugin](https://github.com/louisvandeputte-sketch/mysdr-plugin) is gevuld: `main` bevat het pluginpakket (manifest, MCP-config, logo, README, LICENSE, skills). De repo was leeg bij aanmaak op 19 nov 2026, 16:03 Europe/Brussels; dat is niet meer zo. Er staan geen reviewer-inloggegevens in dit document.
 
-Open punten voor Louis staan onderaan, samen met eisen die mySDR nog niet (volledig) haalt: vooral het Cursor-logo zonder ondoorzichtige achtergrondplaat, de nog lege remote tot de code is gepusht, de ontbrekende reviewer-org, en de bevestiging dat elke tool in Claude is getest.
+Het Cursor-manifest wijst naar `assets/logo-plate.png` (512×512, ondoorzichtige plaat). De server biedt 70+ tools. Open punten die geen nieuwe indiening zijn, staan onderaan.
 
 ---
 
@@ -70,10 +70,10 @@ curl on 19 Nov 2026, Europe/Brussels. Prefer the final 200 URL in listings.
 | MCP server URL | `https://mysdr.app/api/mcp` | POST without a token: 401 + `WWW-Authenticate` `resource_metadata`. GET: 405, `Allow: POST`. OPTIONS CORS: 204, `access-control-allow-origin: *` (live since PR #1512). |
 | Transport | Streamable HTTP (stateless POST) | Matches Anthropic policy: remote servers should support Streamable HTTP. |
 | Auth | OAuth 2.1 / MCP authorization: discovery from the 401, AS metadata, Dynamic Client Registration, Client ID Metadata Documents (`client_id_metadata_document_supported: true`), PKCE S256 only, `resource` (RFC 8707), public clients (`token_endpoint_auth_methods_supported` includes `none`), refresh tokens. No API key in the client config. | `https://mysdr.app/.well-known/oauth-authorization-server` and `https://mysdr.app/.well-known/oauth-protected-resource/api/mcp` both 200. |
-| Plugin repository | https://github.com/louisvandeputte-sketch/mysdr-plugin | Public repo, created 19 Nov 2026 16:03 Europe/Brussels. Empty at creation (size 0, no commits, no README, no LICENSE). Local package is this repo. |
+| Plugin repository | https://github.com/louisvandeputte-sketch/mysdr-plugin | Public repo, created 19 Nov 2026 16:03 Europe/Brussels. `main` contains the plugin package (manifest, MCP config, logo, README, LICENSE, skills). It was empty at creation; it was populated before the Cursor Marketplace submission on 20 Nov 2026. |
 | Primary review contact | support@mysdr.app | Decided by Louis on 19 Nov 2026: use this address everywhere a form asks for a contact, review, or support email. |
 | Domain addresses already on the public site | support@mysdr.app, privacy@mysdr.app | Do not invent other mysdr.app mailboxes in the form without Louis confirming they are monitored. The package `plugin.json` `author.email` is `support@mysdr.app` (same 19 Nov 2026 decision). |
-| Icon / logo in the package | `assets/logo.svg` (512×512 SVG, gradient circle) and `assets/logo.png` (512×512 PNG, RGBA). Wordmark: `assets/wordmark.svg` (not square). | See the Cursor plate gap in §7. |
+| Icon / logo in the package | Cursor manifest `logo`: `assets/logo-plate.png` (512×512 PNG, opaque background). `assets/logo.svg` and `assets/logo.png` are the same mark on a transparent background. Wordmark: `assets/wordmark.svg` (not square). | Plate requirement in §7 is met. |
 | License | MIT, © 2026 LVDP CommV | `LICENSE`. Cursor Publisher Terms §3.3 allow permissive licenses (MIT, BSD, Apache 2.0) and forbid GPL/AGPL/LGPL. Listing is free; the plugin must remain free on the Marketplace (Terms §3.1). |
 
 **Handle / slug:** `mysdr` (Claude listing slug is permanent once published).
@@ -108,7 +108,7 @@ curl on 19 Nov 2026, Europe/Brussels. Prefer the final 200 URL in listings.
 
 **Who can submit:** any paid Claude plan (Pro, Max, Ultra, Team, or Enterprise). Free accounts cannot submit. On Pro/Max/Ultra, submit from the account that should own the listing. On Team/Enterprise, an Owner submits. Source: https://claude.com/docs/directory/publish. Louis has a paid Claude account (his words, 19 Nov). Submit from that account, in the name of LVDP CommV.
 
-**What to submit now:** one **MCP connector** (the remote server). Official docs also recommend a second, later **plugin bundle** submission from the GitHub repo if you want the skills listed as a plugin and paired with the connector. That is optional and is not prepared as a submit-now action here (see §3.11). ChatGPT / OpenAI remains parked.
+**Claude directory (not submitted from this file):** one **MCP connector** (the remote server). The Cursor Marketplace application was already submitted on 20 Nov 2026; do not re-submit it from this file. Official docs also recommend a second, later **plugin bundle** submission from the GitHub repo if you want the skills listed as a plugin and paired with the connector. That Claude plugin bundle is optional and is not a submit-now action here (see §3.11). ChatGPT / OpenAI remains parked.
 
 Anthropic scans a connector automatically and, by default, lists it as a **Community** connector. A person may later escalate it to **Verified** review and will then email for test access. Do not put credentials in the portal.
 
@@ -123,15 +123,11 @@ Anthropic scans a connector automatically and, by default, lists it as a **Commu
 
 The portal syncs tools, prompts, and resources from the connected server and groups them by read-only vs write annotations. If anything is flagged for a missing `title` or hint, fix it on the server before submitting.
 
-**Summary (code audit of PR #1512 head `9f3e7fd7`, now on main `393f8848`; 79 unique tools):**
+**Summary:** The hosted server exposes 70+ tools. Every tool has a `title` and `readOnlyHint` or `destructiveHint`. Longest tool name in the 19 Nov 2026 audit of PR #1512 (head `9f3e7fd7`, now on main `393f8848`): 31 characters (limit 64). No catch-all read+write `api_request` tool. Write and send tools use `destructiveHint: true` (the earlier gap in #1508, modify/send tools with `destructiveHint: false`, was fixed in PR #1512).
 
-- Every tool has a `title` and `readOnlyHint` or `destructiveHint`. Longest tool name: 31 characters (limit 64). No catch-all read+write `api_request` tool.
-- **32 read-only tools** — `readOnlyHint: true`, `destructiveHint: false` (some also set `idempotentHint` / `openWorldHint`).
-- **47 write/spend tools** — `destructiveHint: true` (the earlier gap in #1508, modify/send tools with `destructiveHint: false`, was fixed in PR #1512).
+The portal is the source of truth (it reads the live server). The names below are that 19 Nov 2026 audit, not a frozen count. Where this repo states a tool count, it is 70+ tools.
 
-The portal is the source of truth on submit day (it reads the live server). The inventory below is the package/server list as audited on 19 Nov 2026.
-
-**Read-only (`readOnlyHint: true`):**
+**Read-only in that audit (`readOnlyHint: true`, `destructiveHint: false`):**
 `check_before_sending` (Check before sending);
 `find_technologies` (Find a technology (free));
 `get_activity` (Read the activity log);
@@ -165,7 +161,7 @@ The portal is the source of truth on submit day (it reads the live server). The 
 `lookup_company` (Look up a company page (free));
 `preview_cost` (Preview a cost (free)).
 
-**Write / spend (`destructiveHint: true`):**
+**Write / spend in that audit (`destructiveHint: true`):**
 `add_exclusions`;
 `advance_onboarding`;
 `assign_flow`;
@@ -295,7 +291,7 @@ Decided by Louis on 19 Nov 2026: use `support@mysdr.app`. Do not put secrets in 
 5. Confirm read-only tools run without a confirmation prompt and write/send tools ask first.
 6. Disconnect when done, and confirm the grant is gone in mySDR.
 
-**Test-account instructions to give a reviewer (only when they email; never in the portal, never in this repo):** see §5. The reviewer org is **not created yet**. Use the placeholder wording there.
+**Test-account instructions to give a reviewer (only when they email; never in the portal, never in this repo):** see §5. Do not put a login in this file.
 
 ### 3.9 Compliance (seven required acknowledgments)
 
@@ -311,7 +307,7 @@ Louis must read the Directory Terms and Policy and acknowledge all seven in the 
 
 ### 3.10 Review and submit
 
-Check the summary for quality warnings (short answers are flagged and shown to reviewers). **Louis clicks submit.** After submit, status lives in the same portal. Default label: Community.
+Check the summary for quality warnings (short answers are flagged and shown to reviewers). This Claude step is not the Cursor Marketplace submission of 20 Nov 2026. After a Claude submit, status lives in the same portal. Default label: Community.
 
 ### 3.11 Optional later: Claude plugin bundle (not part of the connector form)
 
@@ -323,23 +319,23 @@ Official docs (https://claude.com/docs/directory/publish): if you also want the 
 
 **Portal:** https://cursor.com/marketplace/publish (sign-in required: “You need to be signed in to submit a plugin publisher application.”).
 
-This is a **publisher application + first plugin repository** form, not a multi-step MCP wizard. Plugin name, MCP URL, skills, and keywords come from the public repo (`/.cursor-plugin/plugin.json`, `mcp.json`, `skills/`, `README.md`). Clicking **Submit Application** acknowledges the [Publisher Terms](https://cursor.com/marketplace-publisher-terms). There is no fee. The plugin must remain free on the Marketplace. License must stay permissive (MIT is already in the package).
+**Submitted on 20 Nov 2026.** Do not submit again from this file. This is a **publisher application + first plugin repository** form, not a multi-step MCP wizard. Plugin name, MCP URL, skills, and keywords come from the public repo (`/.cursor-plugin/plugin.json`, `mcp.json`, `skills/`, `README.md`). Clicking **Submit Application** acknowledges the [Publisher Terms](https://cursor.com/marketplace-publisher-terms). There is no fee. The plugin must remain free on the Marketplace. License must stay permissive (MIT is already in the package).
 
-**Who submits:** Louis, signed in as `louis@mysdr.app` (decided by Louis on 19 Nov 2026). The **Owner** field is disabled and locked to that login afterwards (“Submitting as an individual.” or “Submitting as your team.”). There is no in-form control to switch an individual account to a company; the company name goes in Organization name and in `plugin.json` `author.name` (`LVDP CommV (mySDR)`).
+**Who submitted:** Louis, signed in as `louis@mysdr.app` (decided by Louis on 19 Nov 2026). The **Owner** field is disabled and locked to that login afterwards (“Submitting as an individual.” or “Submitting as your team.”). There is no in-form control to switch an individual account to a company; the company name goes in Organization name and in `plugin.json` `author.name` (`LVDP CommV (mySDR)`).
 
 ### 4.1 Form fields (live labels, 19 Nov 2026)
 
 | Form field | Internal id | Proposed value | Validation / notes |
 | --- | --- | --- | --- |
 | Organization name | `displayName` | `LVDP CommV` | Required. Placeholder on the form: “Acme Labs”. |
-| Organization handle | `publisherName` | `mysdr` | Required. Hint: “Unique namespace (kebab-case, e.g. @acme-labs)”. Must match kebab-case with optional periods. Uniqueness is checked at submit. Confirm `mysdr` is still free when submitting. |
+| Organization handle | `publisherName` | `mysdr` | Required. Hint: “Unique namespace (kebab-case, e.g. @acme-labs)”. Must match kebab-case with optional periods. Uniqueness is checked at submit. The 20 Nov 2026 application uses `mysdr`. |
 | Contact email | `contactEmail` | `support@mysdr.app` | Required, must be a valid email. Placeholder: `email@acme.com` (no domain-mail requirement in the script). Decided by Louis on 19 Nov 2026: public contact for both listings is `support@mysdr.app`. |
-| Logotype URL | `logoUrl` | After the package is on `main`: `https://raw.githubusercontent.com/louisvandeputte-sketch/mysdr-plugin/main/assets/logo-plate.png` | Required; must be `http` or `https`. Hint: “Link to your logo. 1:1 SVG or PNG with background plate.” **Resolved 19 Nov:** `assets/logo-plate.png` / `assets/logo-plate.svg` (512×512, opaque white plate, same gradient mark) added; use the PNG URL. Original note: the current `assets/logo.svg` / `assets/logo.png` are a 512×512 gradient circle on a **transparent** background (corners are fully transparent). That is 1:1 SVG/PNG, but it is not a background plate and can disappear on Cursor’s dark UI. Recommended: add a 512×512 plate asset (opaque square, e.g. white or `#14161A`, with the existing mark centred) as `assets/logo-plate.png` or `assets/logo-plate.svg`, commit it, and use that raw URL instead. Until a plate file exists, do not treat this field as ready. |
+| Logotype URL | `logoUrl` | `https://raw.githubusercontent.com/louisvandeputte-sketch/mysdr-plugin/main/assets/logo-plate.png` | Required; must be `http` or `https`. Hint: “Link to your logo. 1:1 SVG or PNG with background plate.” The package is on `main`. `assets/logo-plate.png` is 512×512 with an opaque background, and `.cursor-plugin/plugin.json` `logo` points at that file. `assets/logo.svg` and `assets/logo.png` stay in the repo as the transparent mark and are not the manifest logo. |
 | Description | `description` | The short description in §2 | Optional in the script (an empty value is omitted), but should be filled. Placeholder: “Briefly describe what your plugin does and how it helps users.” |
-| GitHub repository | `repositoryUrl` | `https://github.com/louisvandeputte-sketch/mysdr-plugin` | Required. Must match `https://github.com/org/repo`. The repository is public. It must contain the plugin package (`.cursor-plugin/plugin.json`, `mcp.json`, logo, README, LICENSE, skills) on `main` before submit. At repo creation it was empty — push the local package first. |
+| GitHub repository | `repositoryUrl` | `https://github.com/louisvandeputte-sketch/mysdr-plugin` | Required. Must match `https://github.com/org/repo`. The repository is public and populated: `main` contains the plugin package (`.cursor-plugin/plugin.json`, `mcp.json`, logo, README, LICENSE, skills). It was empty at creation on 19 Nov 2026; that is no longer the case. The Cursor Marketplace application was submitted on 20 Nov 2026. |
 | Owner | `owner` | Locked to the signed-in Cursor account (`louis@mysdr.app`, decided 19 Nov 2026) | Disabled. Not editable. |
 | Website URL | `websiteUrl` | `https://mysdr.app` | Optional, but fill it. If present, must be `http` or `https`. |
-| Submit Application | button | **Louis clicks this.** | “By clicking Submit Application, you acknowledge and agree to the Publisher Terms.” Do not click during this preparation. |
+| Submit Application | button | Submitted 20 Nov 2026. | “By clicking Submit Application, you acknowledge and agree to the Publisher Terms.” Do not submit again from this file. |
 
 **Not on the form** (taken from the repo / manifest):
 
@@ -353,7 +349,7 @@ This is a **publisher application + first plugin repository** form, not a multi-
 | Repository | https://github.com/louisvandeputte-sketch/mysdr-plugin |
 | License | MIT |
 | Keywords | sales, gtm, outreach, linkedin, lead-generation, enrichment, crm, mcp |
-| Logo path | `assets/logo.svg` (relative; Cursor docs resolve this to a raw.githubusercontent.com URL) |
+| Logo path | `assets/logo-plate.png` (relative; Cursor docs resolve this to a raw.githubusercontent.com URL) |
 | MCP server | `mcp.json` → `https://mysdr.app/api/mcp` (no headers, no env, no `${VAR}`) |
 | Skills | `skills/mysdr-onboarding`, `skills/mysdr-first-engine` (valid `SKILL.md` frontmatter) |
 
@@ -367,7 +363,7 @@ From https://cursor.com/docs/reference/plugins, status on this package:
 | `name` unique, lowercase kebab-case | `mysdr` — uniqueness confirmed only at submit |
 | `description` explains the purpose | Yes |
 | Components have valid files and frontmatter | Yes (two skills) |
-| Logo committed and referenced by relative path | Yes, but see the plate gap |
+| Logo committed and referenced by relative path | Yes — `assets/logo-plate.png` (512×512, opaque background) |
 | `README.md` documents usage and configuration | Yes |
 | All manifest paths relative and valid | Yes |
 | No undeclared `${VAR}` in `mcp.json` | Yes — none |
@@ -376,13 +372,13 @@ From https://cursor.com/docs/reference/plugins, status on this package:
 
 ### 4.3 Reviewer test instructions (for Cursor review / email)
 
-Install the plugin from the public repo (or, before listing, from the GitHub URL). mySDR shows “needs login”. Click Connect, sign in at https://mysdr.app/en/login with the **reviewer test account** (credentials sent privately when a reviewer asks — never in the repo), click Allow, then ask: “What's my mySDR credit balance?” (`get_usage`). Continue with the prompts in §5. The reviewer org is not created yet; replace the placeholder only in the private message to the reviewer.
+Install the plugin from the public repo. mySDR shows “needs login”. Click Connect, sign in at https://mysdr.app/en/login with the **reviewer test account** (credentials sent privately when a reviewer asks — never in the repo), click Allow, then ask: “What's my mySDR credit balance?” (`get_usage`). Continue with the prompts in §5. Send any test-account credentials only in a private message. Never put them in the repo.
 
 ---
 
 ## 5. Reviewer test account and example prompts
 
-### 5.1 Test account (placeholder — not created)
+### 5.1 Test account (private; not stored in this repo)
 
 The Anthropic Software Directory Policy (§3.D) requires a standard testing account with sample data. Cursor reviewers may also ask.
 
@@ -390,7 +386,7 @@ The Anthropic Software Directory Policy (§3.D) requires a standard testing acco
 
 Placeholder instructions to send later, only when a reviewer emails:
 
-- Organization: a separate test org named **mySDR Review** (not a customer org). **Not created yet.**
+- Organization: a separate test org named **mySDR Review** (not a customer org). Credentials for that access are not in this repo.
 - Sign-in: https://mysdr.app/en/login with email + password. No MFA, no magic-link-only, no Google-only login.
 - Email / password: **provided in a private message when you request access** (not written here).
 - Sample data: fictional leads and companies, one flow, one dashboard.
@@ -410,14 +406,14 @@ Placeholder instructions to send later, only when a reviewer emails:
 
 ## 6. Open items that need Louis
 
-1. **Submit himself** — nothing is submitted in this preparation. Claude: paid account at https://claude.ai/directory/manage. Cursor: signed-in account at https://cursor.com/marketplace/publish. Publisher is LVDP CommV.
-2. **Push / confirm `main` of https://github.com/louisvandeputte-sketch/mysdr-plugin** contains this package (README, LICENSE, manifest, skills, assets, this document). The repo existed but was empty at 16:03 Europe/Brussels on 19 Nov 2026. Cursor cannot be submitted until `main` has the package. (Local commits may already be ready; pushing needs Louis’s GitHub access if the box cannot push.)
-3. **Reviewer test org** — create it only after Louis’s yes (separate org, no MFA, bonus credits, fake LinkedIn, no outbound). Then send credentials only to a reviewer who asks, never commit them.
-4. **Cursor logotype with a background plate** — approve adding `assets/logo-plate.png` or `.svg` (512×512, opaque plate) and use that URL on the Cursor form. The current circle-on-transparent mark does not meet the form hint.
+1. **Cursor Marketplace** — **submitted on 20 Nov 2026** by Louis, in the name of LVDP CommV, at https://cursor.com/marketplace/publish. Do not submit again from this file. The Claude Connectors Directory (https://claude.ai/directory/manage) is not submitted from this file.
+2. **Public repo** — **done.** https://github.com/louisvandeputte-sketch/mysdr-plugin `main` contains this package (README, LICENSE, manifest, skills, assets, this document). The repo was empty at 16:03 Europe/Brussels on 19 Nov 2026 and was populated before the 20 Nov 2026 Cursor submission.
+3. **Reviewer access** — do not commit credentials. If a reviewer asks, send access only in private (separate org, no MFA, sample data, no outbound). This file does not store a login.
+4. **Cursor logotype with a background plate** — **done.** `.cursor-plugin/plugin.json` `logo` is `assets/logo-plate.png` (512×512 PNG with an opaque background). `assets/logo.svg` is the transparent mark and is not the manifest logo.
 5. **Contact email** — **Decided by Louis on 19 Nov 2026:** use `support@mysdr.app` everywhere a form asks for a contact, review, or support email. `plugin.json` `author.email` is the same address.
-6. **Organization handle `mysdr`** — confirm it is still available on Cursor at submit time.
-7. **Cursor Owner account** — **Decided by Louis on 19 Nov 2026:** submit at https://cursor.com/marketplace/publish signed in as `louis@mysdr.app`. The Owner field is locked to that login afterwards.
-8. **Test sign-off** — run every tool as a custom connector in Claude (and locally in Cursor) before ticking Test & launch / submitting Cursor. Still outstanding.
+6. **Organization handle `mysdr`** — used on the Cursor Marketplace application submitted 20 Nov 2026.
+7. **Cursor Owner account** — **Decided by Louis on 19 Nov 2026:** the Cursor Marketplace application was submitted at https://cursor.com/marketplace/publish signed in as `louis@mysdr.app`. The Owner field is locked to that login afterwards.
+8. **Test sign-off** — Claude Test & launch (“I have tested every tool”) is still not signed off in this file. It is not part of the Cursor Marketplace submission of 20 Nov 2026.
 9. **Claude categories** — confirm Sales & marketing + Productivity, and whether to add Data analytics as a third.
 10. **Claude slug `mysdr`** — confirm; it is permanent after publish.
 11. **Optional Claude plugin bundle** — decide later whether to also submit the GitHub repo as a plugin, from the same Claude organization, and pair it with the connector.
@@ -427,11 +423,11 @@ Placeholder instructions to send later, only when a reviewer emails:
 
 ## 7. Requirements mySDR does not fully meet yet
 
-| Requirement | Source | Status on 19 Nov 2026 |
+| Requirement | Source | Status |
 | --- | --- | --- |
-| Public GitHub repo containing the plugin package on `main` | Cursor docs + form | Repo URL exists and is public, but it was **empty** at creation (no commits, no README, no LICENSE). The package lives locally until it is pushed. |
-| Cursor logotype: 1:1 SVG or PNG **with background plate** | Cursor publish form hint | **Met** by `assets/logo-plate.png` (opaque white plate, added 19 Nov). |
-| Standard testing account with sample data | Anthropic Software Directory Policy §3.D; also useful for Cursor review | **Not created yet.** |
+| Public GitHub repo containing the plugin package on `main` | Cursor docs + form | **Met.** Public repo; `main` contains the plugin package. It was empty at creation on 19 Nov 2026 and was populated before the Cursor Marketplace submission on 20 Nov 2026. |
+| Cursor logotype: 1:1 SVG or PNG **with background plate** | Cursor publish form hint | **Met.** `assets/logo-plate.png` (512×512, opaque background) is the `.cursor-plugin/plugin.json` `logo`. |
+| Standard testing account with sample data | Anthropic Software Directory Policy §3.D; also useful for Cursor review | Credentials are not in this repo. If a reviewer asks, send access only in private. |
 | “I have tested every tool” confirmation | Claude portal, Test & launch; Cursor checklist “tested locally” | **Not signed off.** |
 | Response size / frugality measured in production | Anthropic policy §5.B (frugal token use) | Read tools paginate; sizes were not re-measured in this preparation. Not a known blocker, but not proven for every tool. |
 | `https://mysdr.app/support` | Convenience | **Met** since PR #1514 (deployed 19 Nov 2026, 16:29 Europe/Brussels): 308 to https://mysdr.app/en/support (canonical, 200). |
@@ -451,6 +447,6 @@ Items that **do** meet the published requirements (re-checked 19 Nov 2026):
 
 ## 8. What this file is not
 
-- Not a submission, and not permission to submit.
+- Not a new submission, and not permission to submit or re-submit. The Cursor Marketplace application was submitted on 20 Nov 2026.
 - Not a place for passwords, API keys, OAuth client secrets, or reviewer credentials.
 - Not a ChatGPT / OpenAI directory package (parked).
