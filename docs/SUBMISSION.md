@@ -1,7 +1,7 @@
-# mySDR: submission prep (Cursor marketplace + Claude Connectors Directory)
+# mySDR: submission record (Cursor marketplace + Claude Connectors Directory)
 
-Status: **prepared, nothing submitted.** Louis submits in the name of LVDP CommV.
-Prepared 19 Nov 2026. ChatGPT / OpenAI plugin directory: **parked** (Louis, 19 Nov); the OAuth setup stays MCP-standard so it can be added later.
+Status: **submitted to the Cursor Marketplace on 20 Nov 2026.** Louis submitted in the name of LVDP CommV. Do not submit or re-submit from this file.
+Prepared 19 Nov 2026. The public repo is populated on `main`. ChatGPT / OpenAI plugin directory: **parked** (Louis, 19 Nov); the OAuth setup stays MCP-standard so it can be added later. The Claude Connectors Directory is not submitted from this file.
 
 ## Shared facts
 
@@ -19,9 +19,9 @@ Prepared 19 Nov 2026. ChatGPT / OpenAI plugin directory: **parked** (Louis, 19 N
 | MCP server URL | `https://mysdr.app/api/mcp` |
 | Transport | Streamable HTTP (stateless POST; GET/DELETE return 405) |
 | Auth type | OAuth 2.1 (MCP authorization spec): PRM discovery from the 401, AS metadata, Dynamic Client Registration, PKCE S256 only, `resource` (RFC 8707) checked, public clients (`none`) allowed, refresh tokens rotate. No API key or headers needed in config. |
-| Icon | `assets/logo.svg` (512×512 square, gradient ball) and `assets/logo.png` (512×512) |
+| Icon | `assets/logo-plate.png` (512×512 PNG with an opaque background; path in `.cursor-plugin/plugin.json`). `assets/logo.svg` and `assets/logo.png` are the same mark on a transparent background. |
 | Wordmark | `assets/wordmark.svg` |
-| Plugin repo | https://github.com/louisvandeputte-sketch/mysdr-plugin (to be created, see below) |
+| Plugin repo | https://github.com/louisvandeputte-sketch/mysdr-plugin (public; `main` contains the plugin package) |
 
 **Short description (≤ 200 chars):**
 > mySDR gives your AI assistant the GTM stack: find and enrich people and companies, watch buying signals, and run LinkedIn and email outreach, with a check before anything is sent.
@@ -47,20 +47,21 @@ Prepared 19 Nov 2026. ChatGPT / OpenAI plugin directory: **parked** (Louis, 19 N
 
 **Reads/writes:** both (read-only tools are annotated `readOnlyHint: true`; changing and sending tools are write tools).
 
-## Reviewer test account (plan, NOT created)
+## Reviewer test account
+
+Credentials are never stored in this repo. If a reviewer asks for access, send them only in the portal or by email. The notes below describe the intended setup; this file does not contain a login.
 
 - Separate test org "mySDR Review" (not a customer org, not ea1b38e0), owner `review@mysdr.app` (or a `+review` alias on louis@mysdr.app).
 - Sign-in with email + password, **no MFA, no magic link, no Google-only login**, so a reviewer can log in at https://mysdr.app/en/login and click Allow.
 - Bonus credits, e.g. 1,000 with the same grant mechanism as the 19 Nov gift (key `bonus:reviewer-2026-11:<org8>`, valid 12 months, reason "directory review").
 - Sample data: ~20 fictional leads/companies, one flow, one dashboard. No LinkedIn account connected, so no real messages can be sent; outreach tools show their safe "not connected" answer.
 - Credentials are given only in the secure portal form or by email when a reviewer asks (Claude Verified review), never in the repo.
-- Needs Louis' OK before it is created.
 
 ---
 
 ## 1. Cursor marketplace (cursor.com/marketplace/publish)
 
-The publish form loads behind a Cursor login, so the exact fields could not be read. Per the Cursor plugin docs the submission is a **public Git repo link** plus a review by the Cursor team. Prepare:
+The publish form loads behind a Cursor login, so the exact fields could not be read on 19 Nov 2026. Per the Cursor plugin docs the submission is a **public Git repo link** plus a review by the Cursor team. Submitted on 20 Nov 2026. Field values:
 
 | Field | Value |
 | --- | --- |
@@ -70,7 +71,7 @@ The publish form loads behind a Cursor login, so the exact fields could not be r
 | Contact email | support@mysdr.app |
 | Description | short description above |
 | Keywords | sales, gtm, outreach, linkedin, lead-generation, enrichment, crm, mcp |
-| Logo | `assets/logo.svg` (relative path in manifest) |
+| Logo | `assets/logo-plate.png` (relative path in `.cursor-plugin/plugin.json`; 512×512 PNG with an opaque background) |
 | License | MIT |
 | How a reviewer tests | Install the plugin → mySDR shows "needs login" → Connect → sign in with the reviewer account → Allow → ask "What's my mySDR credit balance?" (`get_usage`) |
 
@@ -95,7 +96,7 @@ Sources: claude.com/docs/connectors/building/submission and /review-criteria. An
 | Portal step | What to enter |
 | --- | --- |
 | 1. Connection | `https://mysdr.app/api/mcp` (single URL for all users) |
-| 2. Tools | Syncs automatically. 69 tools; all have `title` + `readOnlyHint`/`destructiveHint`. Fix #1508 first (destructive hints on modify/send tools). |
+| 2. Tools | Syncs automatically. 70+ tools; all have `title` + `readOnlyHint`/`destructiveHint`. Write and send tools use `destructiveHint: true` (the earlier #1508 gap was fixed in PR #1512). |
 | 3. Listing | Name: `mySDR` · One-liner: short description · Description: long description · Categories: Sales, Productivity · Docs URL: https://mysdr.app/docs · Privacy: https://mysdr.app/en/privacy · Support: support@mysdr.app · Icon: `assets/logo.png` · Slug: `mysdr` |
 | 4. Use cases | Prospecting (find + enrich), list building in Leads/Companies tables, signal-based lead discovery, LinkedIn/email outreach with pre-send checks, reply handling. Prerequisites: mySDR account (free signup); LinkedIn connected in mySDR for LinkedIn actions; credits for search/enrichment. Reads and writes. |
 | 5. Company | LVDP CommV · https://mysdr.app · primary contact support@mysdr.app |
@@ -111,7 +112,7 @@ Requirement status (audit 19 Nov 2026):
 | --- | --- | --- |
 | Remote HTTPS + Streamable HTTP | ok | `POST /api/mcp` → 401 JSON; stateless, GET/DELETE 405 |
 | OAuth 2.0 | ok | 401 `WWW-Authenticate` with `resource_metadata`; PRM, AS metadata, DCR, S256, refresh; Claude callbacks accepted |
-| Every tool: `title` + read-only/destructive hint | ok (review hints: partial) | 69/69 have both; modify/send tools have `destructiveHint: false`, see #1508 |
+| Every tool: `title` + read-only/destructive hint | ok | 70+ tools; each has both. Write and send tools use `destructiveHint: true` (fixed in PR #1512). |
 | No catch-all read+write tool | ok | No generic request tool |
 | Tool names ≤ 64 chars | ok | Longest 31 |
 | Actionable errors | ok | 401 explains how to connect; OAuth errors carry `error_description` |

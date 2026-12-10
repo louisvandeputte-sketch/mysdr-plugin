@@ -13,7 +13,7 @@ This plugin connects your assistant to the hosted mySDR MCP server at `https://m
 
 ## Install (one click)
 
-**Cursor marketplace:** open the mySDR plugin in the Cursor marketplace and click **Install**. (Listing pending review.)
+**Cursor marketplace:** open the mySDR plugin in the Cursor marketplace and click **Install**. (Submitted to the Cursor Marketplace on 20 Nov 2026; listing pending review.)
 
 **Cursor, direct link:**
 [Add mySDR to Cursor](https://cursor.com/install-mcp?name=mysdr&config=eyJ1cmwiOiJodHRwczovL215c2RyLmFwcC9hcGkvbWNwIn0%3D) (opens Cursor via `cursor://anysphere.cursor-deeplink/mcp/install`)
@@ -47,7 +47,7 @@ Under the hood this is standard MCP authorization: OAuth 2.1 with PKCE (S256), d
 
 ## Tools overview
 
-The server exposes around 70 tools. Every tool has a title and read-only or destructive annotations, so your assistant asks before it changes or sends anything. The main groups:
+The server exposes 70+ tools. Every tool has a title and read-only or destructive annotations, so your assistant asks before it changes or sends anything. The main groups:
 
 | Group | Examples |
 | --- | --- |
